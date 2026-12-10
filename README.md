@@ -49,6 +49,32 @@ Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
 
 ## New Python project
 
+`scripts/new-python-project.sh` creates a new Python project, ready to run, from the template in `templates/python`. Run it after `install.sh`, which installs [uv](https://docs.astral.sh/uv/), the tool the project is built around.
+
 ```sh
 ~/code/start/scripts/new-python-project.sh ~/code/my-tool
 ```
+
+This creates `~/code/my-tool` with:
+
+- a command-line app called `my-tool` (built with [click](https://click.palletsprojects.com/)) in `src/my_tool/main.py`
+- a test in `tests/test_main.py` (pytest)
+- linting and formatting with ruff, set up in `pyproject.toml`
+- Python 3.12, its virtual environment (`.venv`), and all dependencies installed
+- a new git repository
+
+The folder name becomes the project and command name. Dashes become underscores in the Python package name (`my-tool` → `my_tool`). The folder must not already exist.
+
+Then work in the project with uv:
+
+```sh
+cd ~/code/my-tool
+uv run my-tool           # prints "Hello, world!"
+uv run my-tool Derek     # prints "Hello, Derek!"
+uv run pytest            # run tests
+uv run ruff check --fix  # lint
+uv run ruff format       # format
+uv add requests          # add a dependency
+```
+
+Edit `src/my_tool/main.py` to make the command do something useful. The project's own `README.md` lists these commands too.

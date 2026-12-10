@@ -11,7 +11,7 @@ name="$(basename "$dest")"
 pkg="$(echo "$name" | tr '[:upper:]-' '[:lower:]_')"
 
 [ -e "$dest" ] && die "$dest already exists"
-has uv || die "uv not installed; run: ./install.sh python"
+has uv || die "uv not installed; run install.sh first"
 
 info "Creating $dest (project: $name, package: $pkg)"
 cp -R "$START_ROOT/templates/python" "$dest"
