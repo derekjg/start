@@ -47,12 +47,6 @@ Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
    Then choose **JetBrainsMono Nerd Font** in Windows Terminal → Settings → Profile → Appearance.
 4. Open a new terminal.
 
-## Notes
-
-The installer runs every step (`packages`, `dotfiles`, `shell`, `ohmyzsh`, `prompt`, `python`) and is safe to re-run.
-
-Put private or machine-specific shell settings in `~/.config/shell/local.sh`.
-
 ## New Python project
 
 ```sh
