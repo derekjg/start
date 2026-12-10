@@ -23,5 +23,6 @@ if [ "$OS" = mac ]; then
   pkg_install $common
 else
   as_root apt-get update
+  as_root apt-get upgrade -y
   pkg_install $common build-essential ca-certificates fontconfig xz-utils
 fi
