@@ -3,8 +3,8 @@
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
-FONT="${NERD_FONT:-JetBrainsMono}"                       # release asset name, see https://www.nerdfonts.com/font-downloads
-FONT_CASK="${NERD_FONT_CASK:-font-jetbrains-mono-nerd-font}" # Homebrew cask (macOS)
+FONT="JetBrainsMono"           # release asset name, see https://www.nerdfonts.com/font-downloads
+FONT_CASK="font-jetbrains-mono-nerd-font" # Homebrew cask (macOS)
 
 # --- starship ---
 if has starship; then

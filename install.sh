@@ -1,15 +1,11 @@
 #!/usr/bin/env bash
-# Set up a new machine (macOS, Linux, or WSL).
-#
-#   ./install.sh                 run every step
-#   ./install.sh dotfiles python run only the named steps
-#   ./install.sh --list          show steps
+# Set up a new machine (macOS, Linux, or WSL). Runs every step.
 set -euo pipefail
 
 cd "$(dirname "$0")"
 source scripts/lib.sh
 
-ALL_STEPS="packages dotfiles shell ohmyzsh prompt python"
+STEPS="packages dotfiles shell ohmyzsh prompt python"
 
 describe() {
   case "$1" in
@@ -22,25 +18,14 @@ describe() {
   esac
 }
 
-if [ "${1:-}" = "--list" ] || [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
-  echo "Usage: $0 [step...]"
-  for s in $ALL_STEPS; do printf '  %-10s %s\n' "$s" "$(describe "$s")"; done
-  exit 0
-fi
-
-steps="${*:-$ALL_STEPS}"
-for s in $steps; do
-  case " $ALL_STEPS " in *" $s "*) ;; *) die "unknown step: $s (see --list)" ;; esac
-done
-
 info "Detected OS: $OS"
-for s in $steps; do
+info "Steps:"
+for s in $STEPS; do printf '  %-10s %s\n' "$s" "$(describe "$s")"; done
+
+for s in $STEPS; do
   echo
   info "Step: $s — $(describe "$s")"
-  case "$s" in
-    dotfiles) bash scripts/dotfiles.sh ;;
-    *)        bash "scripts/$s.sh" ;;
-  esac
+  bash "scripts/$s.sh"
 done
 
 echo

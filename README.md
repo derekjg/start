@@ -16,22 +16,9 @@ Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
    - **WSL:** install the font on Windows (`winget install DEVCOM.JetBrainsMonoNerdFont`), then choose it in Windows Terminal → Settings → Profile → Appearance.
 4. Open a new terminal.
 
-## Install specific steps
+## Notes
 
-```sh
-~/code/start/install.sh --list            # show steps
-~/code/start/install.sh dotfiles prompt   # run only these
-```
-
-Steps: `packages`, `dotfiles`, `shell`, `ohmyzsh`, `prompt`, `python`. Any step can be re-run.
-
-## Options
-
-Use a different Nerd Font:
-
-```sh
-NERD_FONT=FiraCode NERD_FONT_CASK=font-fira-code-nerd-font ~/code/start/install.sh prompt
-```
+The installer runs every step (`packages`, `dotfiles`, `shell`, `ohmyzsh`, `prompt`, `python`) and is safe to re-run.
 
 Put private or machine-specific shell settings in `~/.config/shell/local.sh`.
 
