@@ -6,9 +6,7 @@ Setup scripts and dotfiles for macOS, Linux, and WSL.
 
 1. Install git.
    - **macOS:** run `git --version` and accept the Xcode Command Line Tools prompt.
-   - **Ubuntu/Debian/WSL:** `sudo apt install -y git`
-   - **Fedora:** `sudo dnf install -y git`
-   - **Arch:** `sudo pacman -S git`
+   - **Linux/WSL:** `sudo apt install -y git`
 2. Clone the repo and run the installer:
    ```sh
    git clone https://github.com/derekjg/start.git ~/code/start
