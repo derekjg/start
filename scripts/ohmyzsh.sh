@@ -4,10 +4,8 @@
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
-has git || die "git not installed; run scripts/packages.sh first"
-
-ZSH_DIR="${ZSH:-$HOME/.oh-my-zsh}"
-CUSTOM="${ZSH_CUSTOM:-$ZSH_DIR/custom}"
+ZSH_DIR="$HOME/.oh-my-zsh"   # .zshrc loads it from here
+PLUGINS="$ZSH_DIR/custom/plugins"
 
 clone_or_pull() {  # <repo-url> <dir>
   if [ -d "$2/.git" ]; then
@@ -22,5 +20,5 @@ clone_or_pull() {  # <repo-url> <dir>
 # Clone directly rather than running the oh-my-zsh installer, which would
 # rewrite ~/.zshrc and try to chsh; our .zshrc and shell.sh handle those.
 clone_or_pull https://github.com/ohmyzsh/ohmyzsh.git "$ZSH_DIR"
-clone_or_pull https://github.com/zsh-users/zsh-autosuggestions.git "$CUSTOM/plugins/zsh-autosuggestions"
-clone_or_pull https://github.com/zsh-users/zsh-syntax-highlighting.git "$CUSTOM/plugins/zsh-syntax-highlighting"
+clone_or_pull https://github.com/zsh-users/zsh-autosuggestions.git "$PLUGINS/zsh-autosuggestions"
+clone_or_pull https://github.com/zsh-users/zsh-syntax-highlighting.git "$PLUGINS/zsh-syntax-highlighting"

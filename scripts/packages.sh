@@ -20,9 +20,9 @@ fi
 info "Installing base packages ($OS)"
 common="git curl wget zsh vim tmux unzip"
 if [ "$OS" = mac ]; then
-  pkg_install $common
+  brew install $common
 else
   as_root apt-get update
   as_root apt-get upgrade -y
-  pkg_install $common build-essential ca-certificates fontconfig xz-utils
+  as_root apt-get install -y $common build-essential ca-certificates fontconfig xz-utils
 fi

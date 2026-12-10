@@ -161,6 +161,3 @@ disabled = false
 time_format = "%H:%M"
 style = "fg:muted"
 format = "[ $time]($style)"
-
-[package]
-disabled = true

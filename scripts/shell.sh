@@ -3,7 +3,6 @@
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
-has zsh || die "zsh not installed; run scripts/packages.sh first"
 zsh_path="$(command -v zsh)"
 
 current="$(

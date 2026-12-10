@@ -15,24 +15,6 @@ die()  { printf '%serror:%s %s\n' "$_c_red" "$_c_off" "$*" >&2; exit 1; }
 
 has() { command -v "$1" >/dev/null 2>&1; }
 
-# OS detection: sets OS to one of mac | linux | wsl
-detect_os() {
-  case "$(uname -s)" in
-    Darwin) OS=mac ;;
-    Linux)
-      if grep -qi microsoft /proc/version 2>/dev/null; then OS=wsl; else OS=linux; fi ;;
-    *) die "unsupported OS: $(uname -s)" ;;
-  esac
-  export OS
-}
-
-# Linux support is apt-based distros only (Ubuntu, Debian, WSL)
-require_apt() {
-  if [ "$OS" != mac ] && ! has apt-get; then
-    die "unsupported Linux distro: apt-get not found (Ubuntu/Debian only)"
-  fi
-}
-
 # Run as root when needed
 as_root() {
   if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo "$@"; fi
@@ -47,16 +29,18 @@ load_brew() {
   return 1
 }
 
-# Install packages with Homebrew (macOS) or apt (Linux/WSL).
-# Usage: pkg_install <pkg>...
-pkg_install() {
-  if [ "$OS" = mac ]; then brew install "$@"; else as_root apt-get install -y "$@"; fi
-}
-
 export LOCAL_BIN="$HOME/.local/bin"
 mkdir -p "$LOCAL_BIN"
 case ":$PATH:" in *":$LOCAL_BIN:"*) ;; *) PATH="$LOCAL_BIN:$PATH" ;; esac
 
-detect_os
-require_apt
+# OS is one of mac | linux | wsl. Linux means apt-based distros only (Ubuntu, Debian, WSL).
+case "$(uname -s)" in
+  Darwin) OS=mac ;;
+  Linux)
+    if grep -qi microsoft /proc/version 2>/dev/null; then OS=wsl; else OS=linux; fi
+    has apt-get || die "unsupported Linux distro: apt-get not found (Ubuntu/Debian only)" ;;
+  *) die "unsupported OS: $(uname -s)" ;;
+esac
+export OS
+
 if [ "$OS" = mac ]; then load_brew || true; fi

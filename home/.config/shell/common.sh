@@ -8,15 +8,14 @@ path_prepend() {
   case ":$PATH:" in *":$1:"*) ;; *) PATH="$1:$PATH" ;; esac
 }
 
-# Homebrew (macOS Apple Silicon / Intel, or Linuxbrew)
+# Homebrew (macOS Apple Silicon / Intel)
 if [ -z "${HOMEBREW_PREFIX:-}" ]; then
-  for _b in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  for _b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
     if [ -x "$_b" ]; then eval "$("$_b" shellenv)"; break; fi
   done
   unset _b
 fi
 
-path_prepend "$HOME/.cargo/bin"
 path_prepend "$HOME/.local/bin"   # uv, uv tools, starship (Linux)
 export PATH
 
