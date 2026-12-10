@@ -1,5 +1,156 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# Powerline-style prompt. Needs a Nerd Font in your terminal (scripts/prompt.sh installs one).
+#
+#  [os user@host] [directory] [git branch + status] [languages] [envs]          took 3s  12:34
+#  ❯
+
+add_newline = true
+command_timeout = 1000
+palette = "start"
+
+# Each segment is wrapped in ( ) so it -- and its arrow -- disappears when empty.
+format = """
+[](fg:os)$os$username$hostname[ ](bg:os)[](fg:os)\
+$directory[](fg:dir)\
+($git_branch$git_status$git_state[ ](bg:git)[](fg:git))\
+($python$nodejs$rust$golang$c$java$lua[ ](bg:lang)[](fg:lang))\
+($conda$docker_context[ ](bg:env)[](fg:env))\
+$line_break\
+$character"""
+
+right_format = "$cmd_duration$jobs$battery$time"
+
+[palettes.start]
+os   = "#cba6f7"   # mauve
+dir  = "#89b4fa"   # blue
+git  = "#a6e3a1"   # green
+lang = "#f9e2af"   # yellow
+env  = "#45475a"   # surface
+dark = "#1e1e2e"
+light = "#cdd6f4"
+red  = "#f38ba8"
+muted = "#7f849c"
+
+# ---------- segment 1: os / user / host ----------
+[os]
+disabled = false
+style = "fg:dark bg:os"
+format = "[ $symbol]($style)"
+
+[os.symbols]
+Macos = ""
+Linux = ""
+Ubuntu = ""
+Debian = ""
+Fedora = ""
+Arch = ""
+Alpine = ""
+Raspbian = ""
+Windows = ""
+
+[username]           # only shown over ssh or as root
+style_user = "fg:dark bg:os"
+style_root = "bold fg:red bg:os"
+format = "[ $user]($style)"
+
+[hostname]           # only shown over ssh
+ssh_only = true
+style = "fg:dark bg:os"
+format = "[@$hostname]($style)"
+
+# ---------- segment 2: directory ----------
+[directory]
+style = "bold fg:dark bg:dir"
+read_only_style = "fg:red bg:dir"
+format = "[ $path ]($style)[$read_only]($read_only_style)"
+read_only = " "
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = true
+home_symbol = "~"
+
+# ---------- segment 3: git ----------
+[git_branch]
+symbol = ""
+style = "fg:dark bg:git"
+format = "[ $symbol $branch]($style)"
+
+[git_status]
+style = "fg:dark bg:git"
+format = "[( $all_status$ahead_behind)]($style)"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+stashed = "≡"
+
+[git_state]          # REBASING 1/3, MERGING, ...
+style = "bold fg:red bg:git"
+format = "[ $state( $progress_current/$progress_total)]($style)"
+
+# ---------- segment 4: languages (shown only inside matching projects) ----------
+[python]
+symbol = ""
+style = "fg:dark bg:lang"
+format = "[ $symbol( $version)( \\($virtualenv\\))]($style)"
+
+[nodejs]
+symbol = ""
+style = "fg:dark bg:lang"
+format = "[ $symbol( $version)]($style)"
+
+[rust]
+symbol = ""
+style = "fg:dark bg:lang"
+format = "[ $symbol( $version)]($style)"
+
+[golang]
+symbol = ""
+style = "fg:dark bg:lang"
+format = "[ $symbol( $version)]($style)"
+
+[c]
+symbol = ""
+style = "fg:dark bg:lang"
+format = "[ $symbol( $version)]($style)"
+
+[java]
+symbol = ""
+style = "fg:dark bg:lang"
+format = "[ $symbol( $version)]($style)"
+
+[lua]
+symbol = ""
+style = "fg:dark bg:lang"
+format = "[ $symbol( $version)]($style)"
+
+# ---------- segment 5: environments ----------
+[conda]
+ignore_base = true
+style = "fg:light bg:env"
+format = "[ 🅒 $environment]($style)"
+
+[docker_context]
+symbol = ""
+style = "fg:light bg:env"
+format = "[ $symbol $context]($style)"
+
+# ---------- line 2 ----------
+[character]
+success_symbol = "[❯](bold fg:git)"
+error_symbol = "[❯](bold fg:red)"
+vimcmd_symbol = "[❮](bold fg:git)"
+
+# ---------- right side ----------
+[cmd_duration]
+min_time = 2000
+style = "fg:lang"
+format = "[ $duration ]($style)"
+
+[jobs]
+style = "fg:os"
+format = "[$symbol$number ]($style)"
+
 [battery]
 full_symbol = "• "
 charging_symbol = "⇡ "
@@ -7,21 +158,11 @@ discharging_symbol = "⇣ "
 unknown_symbol = "❓ "
 empty_symbol = "❗ "
 
-[erlang]
-symbol = "ⓔ "
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:muted"
+format = "[ $time]($style)"
 
-[fortran]
-symbol = "F "
-
-[nodejs]
-symbol = "[⬢](bold green) "
-
-[pulumi]
-symbol = "🧊 "
-
-[typst]
-symbol = "t "
-
-# Disable the package module, hiding it from the prompt completely
 [package]
 disabled = true

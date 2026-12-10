@@ -56,6 +56,16 @@ cd ~/code/my-tool && uv run my-tool
 
 This creates a `src/` layout with a click CLI, pytest, ruff, and a `.venv` from `uv sync`.
 
+## Prompt
+
+`home/.config/starship.toml` is a two-line powerline-style prompt:
+
+- **Line 1:** coloured segments for OS icon (plus user@host over ssh), directory, git branch and status, language versions with the active virtualenv, and conda/docker context
+- **Line 2:** `❯`, which turns red when the last command failed
+- **Right side:** command duration (when ≥2s), background jobs, battery (when low), and the time
+
+A segment only appears when it has something to show. The colours are defined once under `[palettes.start]`, so change them there. Preview edits with `starship explain` or by opening a new shell.
+
 ## Changing the font
 
 ```sh
