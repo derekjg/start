@@ -33,7 +33,7 @@ for s in $steps; do
   case " $ALL_STEPS " in *" $s "*) ;; *) die "unknown step: $s (see --list)" ;; esac
 done
 
-info "Detected OS: $OS${PKG:+ ($PKG)}"
+info "Detected OS: $OS"
 for s in $steps; do
   echo
   info "Step: $s — $(describe "$s")"

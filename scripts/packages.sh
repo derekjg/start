@@ -17,14 +17,11 @@ if [ "$OS" = mac ]; then
   brew update
 fi
 
-info "Installing base packages ($OS${PKG:+/$PKG})"
-common="git curl zsh vim tmux unzip"
-case "$OS:$PKG" in
-  mac:*)     pkg_install $common wget ;;
-  *:apt)     as_root apt-get update
-             pkg_install $common wget build-essential ca-certificates fontconfig ;;
-  *:dnf)     pkg_install $common wget gcc gcc-c++ make fontconfig ;;
-  *:pacman)  as_root pacman -Sy
-             pkg_install $common wget base-devel fontconfig ;;
-  *:zypper)  pkg_install $common wget gcc gcc-c++ make fontconfig ;;
-esac
+info "Installing base packages ($OS)"
+common="git curl wget zsh vim tmux unzip"
+if [ "$OS" = mac ]; then
+  pkg_install $common
+else
+  as_root apt-get update
+  pkg_install $common build-essential ca-certificates fontconfig xz-utils
+fi

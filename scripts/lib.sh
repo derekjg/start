@@ -26,15 +26,11 @@ detect_os() {
   export OS
 }
 
-# Linux package manager: sets PKG to apt | dnf | pacman | zypper (empty on mac)
-detect_pkg() {
-  PKG=''
-  if [ "$OS" = mac ]; then return; fi
-  for p in apt-get dnf pacman zypper; do
-    if has "$p"; then PKG="${p%-get}"; break; fi
-  done
-  [ -n "$PKG" ] || die "no supported package manager found (apt, dnf, pacman, zypper)"
-  export PKG
+# Linux support is apt-based distros only (Ubuntu, Debian, WSL)
+require_apt() {
+  if [ "$OS" != mac ] && ! has apt-get; then
+    die "unsupported Linux distro: apt-get not found (Ubuntu/Debian only)"
+  fi
 }
 
 # Run as root when needed
@@ -51,16 +47,10 @@ load_brew() {
   return 1
 }
 
-# Install packages with the native package manager.
+# Install packages with Homebrew (macOS) or apt (Linux/WSL).
 # Usage: pkg_install <pkg>...
 pkg_install() {
-  case "$OS:$PKG" in
-    mac:*)      brew install "$@" ;;
-    *:apt)      as_root apt-get install -y "$@" ;;
-    *:dnf)      as_root dnf install -y "$@" ;;
-    *:pacman)   as_root pacman -S --needed --noconfirm "$@" ;;
-    *:zypper)   as_root zypper install -y "$@" ;;
-  esac
+  if [ "$OS" = mac ]; then brew install "$@"; else as_root apt-get install -y "$@"; fi
 }
 
 export LOCAL_BIN="$HOME/.local/bin"
@@ -68,5 +58,5 @@ mkdir -p "$LOCAL_BIN"
 case ":$PATH:" in *":$LOCAL_BIN:"*) ;; *) PATH="$LOCAL_BIN:$PATH" ;; esac
 
 detect_os
-detect_pkg
+require_apt
 if [ "$OS" = mac ]; then load_brew || true; fi

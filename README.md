@@ -1,6 +1,6 @@
 # start
 
-Setup scripts and dotfiles for macOS, Linux, and WSL.
+Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
 
 ## Install
 
