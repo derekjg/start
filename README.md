@@ -23,6 +23,7 @@ Run one step or several:
 | `packages` | Homebrew (macOS), then git, curl, zsh, vim, tmux, build tools |
 | `dotfiles` | Symlinks everything in `home/` into `~`. Existing files are moved to `<file>.bak.<timestamp>` |
 | `shell`    | Makes zsh the default shell |
+| `ohmyzsh`  | [oh-my-zsh](https://ohmyz.sh) with the `zsh-autosuggestions` and `zsh-syntax-highlighting` plugins (re-run to update) |
 | `prompt`   | [starship](https://starship.rs) prompt + JetBrainsMono Nerd Font (WSL: prints instructions for installing the font on Windows) |
 | `python`   | [uv](https://docs.astral.sh/uv/), latest Python, and `ruff`, `ipython`, `pre-commit` as uv tools |
 

@@ -9,13 +9,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 source scripts/lib.sh
 
-ALL_STEPS="packages dotfiles shell prompt python"
+ALL_STEPS="packages dotfiles shell ohmyzsh prompt python"
 
 describe() {
   case "$1" in
     packages) echo "base packages (git, curl, zsh, vim, tmux...) and Homebrew on macOS" ;;
     dotfiles) echo "symlink home/ into \$HOME (backs up existing files)" ;;
     shell)    echo "make zsh the default shell" ;;
+    ohmyzsh)  echo "oh-my-zsh + zsh-autosuggestions + zsh-syntax-highlighting" ;;
     prompt)   echo "starship prompt + Nerd Font" ;;
     python)   echo "uv, latest Python, global tools (ruff, ipython, pre-commit)" ;;
   esac
