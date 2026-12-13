@@ -16,7 +16,7 @@ SUDO = "" if os.geteuid() == 0 else "sudo "
 FONT_URL = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz"
 
 parser = argparse.ArgumentParser(description="Install packages, dotfiles and tools.")
-parser.add_argument("--ai", action="store_true", help="also install AI tools (ollama, open-webui)")
+parser.add_argument("--ai", action="store_true", help="also install AI tools (see scripts/install_ai.py)")
 args = parser.parse_args()
 
 if platform.system() == "Darwin":
@@ -97,12 +97,8 @@ def python_tools():
 
 
 def ai_tools():
-    if OS == "mac":
-        sh("brew install ollama && brew services start ollama")
-    elif not shutil.which("ollama"):
-        sh(f"{SUDO}apt-get install -y zstd")
-        sh("curl -fsSL https://ollama.com/install.sh | sh")
-    sh("uv tool install --upgrade --python 3.12 open-webui")
+    if subprocess.run([sys.executable, ROOT / "scripts/install_ai.py"]).returncode != 0:
+        sys.exit("error: AI tools install failed")
 
 
 steps = [packages, dotfiles, shell, ohmyzsh, font, python_tools]

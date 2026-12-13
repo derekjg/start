@@ -61,7 +61,7 @@ This runs the full installer plus the AI tools. It's safe to run again any time,
 
 ### Chat with AI models
 
-Requires the `--ai` install. Download a model from the [Ollama library](https://ollama.com/library) with `ollama pull <model>`, then run:
+Requires the `--ai` install, which also downloads the Qwen 3.5 9B model. Run:
 
 ```sh
 robot
@@ -103,7 +103,7 @@ Edit `src/my_tool/main.py` to make the command do something useful. The project'
 
 ## What `--ai` installs
 
-- [Ollama](https://ollama.com) runs models locally. It starts as a background service (with `brew services` on macOS, systemd on Linux) and listens only on this machine. No models are downloaded until you ask for one. On Linux, the installer skips Ollama if it's already installed; to update it, run `curl -fsSL https://ollama.com/install.sh | sh`.
+- [Ollama](https://ollama.com) runs models locally. It starts as a background service (with `brew services` on macOS, systemd on Linux) and listens only on this machine. The installer downloads `qwen3.5:9b` (about 7 GB, reads text and images). On Linux, the installer skips Ollama if it's already installed; to update it, run `curl -fsSL https://ollama.com/install.sh | sh`.
 - [Open WebUI](https://docs.openwebui.com) is a chat interface in the browser for your Ollama models.
 
 `robot` is a shell function that runs `open-webui serve`. It:
