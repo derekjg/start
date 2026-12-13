@@ -47,6 +47,28 @@ Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
    Then choose **JetBrainsMono Nerd Font** in Windows Terminal → Settings → Profile → Appearance.
 4. Open a new terminal.
 
+### AI tools (optional)
+
+To also install local AI tools, run the installer with `--ai`:
+
+```sh
+~/code/start/install.py --ai
+```
+
+This runs the full installer plus the AI tools. It's safe to run again any time, including after a plain `install.py`: steps that are already done are skipped or brought up to date.
+
+## User guide
+
+### Chat with AI models
+
+Requires the `--ai` install. Download a model from the [Ollama library](https://ollama.com/library) with `ollama pull <model>`, then run:
+
+```sh
+robot
+```
+
+and open http://localhost:8080. The first time, you create an admin account (it stays on this machine).
+
 ## New Python project
 
 `scripts/new-python-project.py` creates a new Python project, ready to run, from the template in `templates/python`. Run it after `install.py`, which installs [uv](https://docs.astral.sh/uv/), the tool the project is built around.
@@ -78,3 +100,14 @@ uv add requests          # add a dependency
 ```
 
 Edit `src/my_tool/main.py` to make the command do something useful. The project's own `README.md` lists these commands too.
+
+## What `--ai` installs
+
+- [Ollama](https://ollama.com) runs models locally. It starts as a background service (with `brew services` on macOS, systemd on Linux) and listens only on this machine. No models are downloaded until you ask for one. On Linux, the installer skips Ollama if it's already installed; to update it, run `curl -fsSL https://ollama.com/install.sh | sh`.
+- [Open WebUI](https://docs.openwebui.com) is a chat interface in the browser for your Ollama models.
+
+`robot` is a shell function that runs `open-webui serve`. It:
+
+- keeps Open WebUI's data (accounts, chats, uploaded files) in `~/.robot`, where updates don't touch it. Start it with `robot` rather than `open-webui serve`, which would use a different data folder.
+- listens only on this machine. To reach it from other devices on your network, run `robot --host 0.0.0.0`.
+- has Open WebUI use Ollama for document search, so it doesn't download its own model the first time it starts. To search documents you upload, run `ollama pull nomic-embed-text` once.

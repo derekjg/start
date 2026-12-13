@@ -51,6 +51,20 @@ venv() {
   echo "no .venv found" >&2; return 1
 }
 
+# Start Open WebUI (http://localhost:8080). Open WebUI keeps its data inside its
+# install folder and its secret key in the current folder; keep both in
+# ~/.robot so upgrades and cd don't lose them. Listens only on this machine
+# unless given --host. Arguments go to `open-webui serve`.
+# Document search uses an Ollama model (nomic-embed-text, pulled by hand)
+# instead of a model Open WebUI would otherwise download on first start.
+robot() {
+  local dir="$HOME/.robot"
+  mkdir -p "$dir"
+  (cd "$dir" && DATA_DIR="$dir" \
+    RAG_EMBEDDING_ENGINE=ollama RAG_EMBEDDING_MODEL=nomic-embed-text \
+    open-webui serve --host 127.0.0.1 "$@")
+}
+
 # ---- ssh-agent ----
 # macOS runs an agent via launchd already. Elsewhere (Linux/WSL), share one
 # agent across shells through a stable socket path.
