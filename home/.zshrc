@@ -1,6 +1,6 @@
 # Managed by the `start` repo. Private/per-machine settings: ~/.config/shell/local.sh
 
-# ---- oh-my-zsh (installed by scripts/ohmyzsh.sh) ----
+# ---- oh-my-zsh (installed by install.py) ----
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME=""                                # starship draws the prompt
 zstyle ':omz:update' mode reminder          # update with `omz update`

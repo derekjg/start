@@ -10,7 +10,7 @@ Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
 2. Clone the repo and run the installer:
    ```sh
    git clone https://github.com/derekjg/start.git ~/code/start
-   ~/code/start/install.sh
+   ~/code/start/install.py
    ```
 3. Set your terminal's font to **JetBrainsMono Nerd Font**.
 4. Open a new terminal.
@@ -24,7 +24,7 @@ Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
 2. Clone the repo and run the installer:
    ```sh
    git clone https://github.com/derekjg/start.git ~/code/start
-   ~/code/start/install.sh
+   ~/code/start/install.py
    ```
 3. Set your terminal's font to **JetBrainsMono Nerd Font**.
 4. Open a new terminal.
@@ -38,7 +38,7 @@ Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
 2. Clone the repo and run the installer:
    ```sh
    git clone https://github.com/derekjg/start.git ~/code/start
-   ~/code/start/install.sh
+   ~/code/start/install.py
    ```
 3. Install the font on Windows (in PowerShell):
    ```powershell
@@ -49,10 +49,10 @@ Setup scripts and dotfiles for macOS, Ubuntu/Debian, and WSL.
 
 ## New Python project
 
-`scripts/new-python-project.sh` creates a new Python project, ready to run, from the template in `templates/python`. Run it after `install.sh`, which installs [uv](https://docs.astral.sh/uv/), the tool the project is built around.
+`scripts/new-python-project.py` creates a new Python project, ready to run, from the template in `templates/python`. Run it after `install.py`, which installs [uv](https://docs.astral.sh/uv/), the tool the project is built around.
 
 ```sh
-~/code/start/scripts/new-python-project.sh ~/code/my-tool
+~/code/start/scripts/new-python-project.py ~/code/my-tool
 ```
 
 This creates `~/code/my-tool` with:

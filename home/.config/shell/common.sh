@@ -16,7 +16,7 @@ if [ -z "${HOMEBREW_PREFIX:-}" ]; then
   unset _b
 fi
 
-path_prepend "$HOME/.local/bin"   # uv, uv tools, starship (Linux)
+path_prepend "$HOME/.local/bin"   # uv, uv tools
 export PATH
 
 # ---- Environment ----

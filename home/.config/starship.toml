@@ -1,6 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Powerline-style prompt. Needs a Nerd Font in your terminal (scripts/prompt.sh installs one).
+# Powerline-style prompt. Needs a Nerd Font in your terminal (install.py installs one).
 #
 #  [os user@host] [directory] [git branch + status] [languages] [envs]          took 3s  12:34
 #  ❯
