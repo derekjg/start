@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Install local AI tools: Ollama, Open WebUI and models.
+"""Install local AI tools: Ollama, Open WebUI and a model.
 
-Run by `install.py --ai`, after the base install, which provides Homebrew
+Run by `install.py --ai MODEL`, after the base install, which provides Homebrew
 (macOS) and uv. Safe to run again.
 """
+import argparse
 import os
 import platform
+import shlex
 import shutil
 import subprocess
 import sys
@@ -15,7 +17,10 @@ from pathlib import Path
 
 LOCAL_BIN = Path.home() / ".local/bin"
 SUDO = "" if os.geteuid() == 0 else "sudo "
-OLLAMA_MODELS = ["qwen3.5:9b"]
+
+parser = argparse.ArgumentParser(description="Install Ollama, Open WebUI and a model.")
+parser.add_argument("model", help="Ollama model to download, such as qwen3.5:4b")
+args = parser.parse_args()
 
 OS = "mac" if platform.system() == "Darwin" else "linux"
 os.environ["PATH"] = f"{LOCAL_BIN}:/opt/homebrew/bin:{os.environ['PATH']}"
@@ -52,7 +57,7 @@ def ollama_running(wait):
     return False
 
 
-def models():
+def model():
     """Pulling needs the Ollama server. It may still be starting after an install,
     and without systemd (some WSL setups) it isn't running at all; then run one
     just for the download."""
@@ -63,14 +68,13 @@ def models():
             server.terminate()
             sys.exit("error: the Ollama server did not start")
     try:
-        for model in OLLAMA_MODELS:
-            sh(f"ollama pull {model}")
+        sh(f"ollama pull {shlex.quote(args.model)}")
     finally:
         if server:
             server.terminate()
             server.wait()
 
 
-for step in [ollama, open_webui, models]:
+for step in [ollama, open_webui, model]:
     info(step.__name__)
     step()
